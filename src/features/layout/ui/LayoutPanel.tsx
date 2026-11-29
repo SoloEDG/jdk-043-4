@@ -1,12 +1,11 @@
 import { RotateCw, Move } from 'lucide-react';
 import type { AtelierDocument, Shard } from '@/shared/types';
+import { SHAPE_POLYGONS } from '@/shared/geometry';
 import { findStock } from '@/features/glass';
 import { BOARD_COLUMNS, BOARD_ROWS } from '../lib/canvasMetrics';
 
 function shapePoints(shape: Shard['shape']) {
-  if (shape === 'triangle') return '50,6 94,92 6,92';
-  if (shape === 'diamond') return '50,3 97,50 50,97 3,50';
-  return '8,8 92,8 92,92 8,92';
+  return SHAPE_POLYGONS[shape].map((point) => point.join(',')).join(' ');
 }
 
 export function LayoutPanel({ document, onMove, onRotate, onSelect }: { document: AtelierDocument; onMove: (id: string, x: number, y: number) => void; onRotate: (id: string) => void; onSelect: (id: string) => void }) {

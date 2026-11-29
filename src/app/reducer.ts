@@ -2,6 +2,7 @@ import type { AtelierAction, AtelierDocument } from '@/shared/types';
 import { addShard, moveShard, rotateShard } from '@/features/layout';
 import { connectAdjacent, toggleLeadStyle } from '@/features/leads';
 import { restoreObservation, saveObservation } from '@/features/showcase';
+import { addMountingEar, applySupportPlan, confirmMountingPlan, setEdgeEars, setEdgeZones, toggleDraftSupport, toggleEdgeBearing, updateMountingSpec } from '@/features/mounting';
 
 export function atelierReducer(document: AtelierDocument, action: AtelierAction): AtelierDocument {
   switch (action.type) {
@@ -16,6 +17,14 @@ export function atelierReducer(document: AtelierDocument, action: AtelierAction)
     case 'save-observation': return saveObservation(document, action.name);
     case 'restore-observation': return restoreObservation(document, action.observationId);
     case 'rename-work': return { ...document, title: action.title };
+    case 'set-mounting-spec': return updateMountingSpec(document, action.patch);
+    case 'toggle-edge-bearing': return toggleEdgeBearing(document, action.edge);
+    case 'set-edge-zones': return setEdgeZones(document, action.edge, action.zones);
+    case 'set-edge-ears': return setEdgeEars(document, action.edge, action.positions);
+    case 'toggle-draft-support': return toggleDraftSupport(document, action.earId);
+    case 'apply-support-plan': return applySupportPlan(document, action.earIds);
+    case 'add-mounting-ear': return addMountingEar(document, action.edge, action.position);
+    case 'confirm-mounting-plan': return confirmMountingPlan(document);
     default: return document;
   }
 }
